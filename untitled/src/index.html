@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Totally Normal Site</title>
+</head>
+<body style="text-align:center; margin-top:100px; font-family:sans-serif;">
+
+<h1>Click the button</h1>
+
+<button onclick="startVideo()">Click me</button>
+
+<div id="videoContainer" style="display:none; margin-top:20px;">
+  <p>You just got rickrolled 😎</p>
+  <div id="player"></div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height: '315',
+    width: '560',
+    videoId: 'dQw4w9WgXcQ',
+    playerVars: {
+      autoplay: 0,
+      controls: 1
+    }
+  });
+}
+
+function startVideo() {
+  document.getElementById("videoContainer").style.display = "block";
+  player.playVideo();
+}
+</script>
+
+</body>
+</html>
